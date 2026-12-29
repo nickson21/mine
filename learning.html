@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ninja Up game</title>
+</head>
+<body>
+    <h1><u>This is a game</u></h1>
+    <p id="text">Height : <span id="Height">0</span>m</p>
+    <div id="game-space">
+        <div id="ball1"></div>
+        <div id="ball2"></div>
+        <div id="ball3"></div>
+    </div>
+    <button id="jump-btn">Jump up</button>
+
+    <style>
+        body {
+           text-align: center; 
+           background-image: url("vecteezy_mountain-range-sunrise-with-autumn-tree-and-forest-landscape_69349014.jpg");
+        }
+        
+        h1 {
+           font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        #text {
+            background-color: white;
+            color: rgb(0, 160, 160);
+            font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+            font-weight: bold;
+            width: fit-content;      
+            margin: 10px auto;      
+            padding: 5px 15px;      
+            border-radius: 5px;      
+        }
+
+        #game-space {
+            width: 300px;
+            height: 390px;
+            background-color: black;
+            margin: 0 auto;
+            margin-bottom: 10px;
+            border-radius: 15px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        #ball1 {
+            background-color: rgb(255, 115, 0);
+            width: 30px;
+            height: 30px;
+            border-radius: 12px;
+            left: 215.5px;
+            bottom: 10px;
+            position: absolute;
+            transition: bottom 0.1s ease;
+        }
+        
+        #ball2 {
+            background-color:rgb(101, 255, 101);
+            width: 30px;
+            height: 30px;
+            border-radius: 12px;
+            left: 132.5px;
+            bottom: 10px;
+            position: absolute;
+            transition: bottom 0.1s ease;
+        }
+
+        #ball3 {
+            background-color: rgba(245, 79, 38, 0.97);
+            width: 30px;
+            height: 30px;
+            border-radius: 12px;
+            left: 50px;
+            bottom: 10px;
+            position: absolute;
+            transition: bottom 0.1s ease;
+        }
+
+         button {
+            background-color: greenyellow;
+            font-weight: bold;
+            padding: 12px 23px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+         }
+
+          button:active {
+      transform: scale(0.96);
+    }
+    </style>
+
+    <script>
+
+        let height = 0;
+
+    const ball1 = document.querySelector("#ball1");
+    const ball2 = document.querySelector("#ball2");
+    const ball3 = document.querySelector("#ball3");
+    const heightDisplay = document.querySelector("#Height");
+    const jumpButton = document.querySelector("#jump-btn");
+
+    function allTo() {
+        height = height + 30;
+
+        ball1.style.bottom = height + "px";
+        ball2.style.bottom = height + "px";
+        ball3.style.bottom = height + "px";
+
+        heightDisplay.textContent = height;
+
+        if (height >= "350") {
+            alert("You have reached high!");
+            height = 0;
+             ball1.style.bottom = "10px";
+             ball2.style.bottom = "10px";
+             ball3.style.bottom = "10px";
+             heightDisplay.textContent = 0;
+        } 
+        }
+
+        jumpButton.addEventListener ("click" , allTo);
+    </script>
+</body>
+</html>
